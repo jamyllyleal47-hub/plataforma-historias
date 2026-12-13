@@ -12,9 +12,12 @@ export function renderStoryDetails(story) {
       ${
         story.chapters.length
           ? story.chapters.map((chapter, index) => `
-              <button class="chapter-item" data-chapter="${index}">
-                ${chapter.title}
-              </button>
+              <article class="chapter-content">
+                <h3>${chapter.title}</h3>
+                ${chapter.content.split("\n\n").map(paragraph =>
+                  `<p>${paragraph}</p>`
+                ).join("")}
+              </article>
             `).join("")
           : "<p>Esta história ainda não possui capítulos disponíveis.</p>"
       }
