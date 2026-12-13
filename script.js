@@ -1,4 +1,5 @@
 
+
 const screen = document.getElementById("screen");
 
 const stories = [
@@ -22,6 +23,30 @@ const stories = [
   }
 ];
 
+const availableGenres = [
+  "Ação",
+  "Aventura",
+  "Comédia",
+  "Cotidiano",
+  "Distopia",
+  "Drama",
+  "Fantasia",
+  "Ficção científica",
+  "Mistério",
+  "Policial",
+  "Romance",
+  "Sobrenatural",
+  "Suspense",
+  "Terror"
+];
+
+function getGenres() {
+  return [...new Set([
+    ...availableGenres,
+    ...stories.map(story => story.genre)
+  ])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+}
+
 const pages = {
   home: `
     <div style="padding:24px 0 0">
@@ -30,8 +55,36 @@ const pages = {
       <p>Um espaço para descobrir histórias, acompanhar leituras e explorar diferentes caminhos.</p>
       <button class="cta" data-go="library">Explorar biblioteca →</button>
     </div>
-    <div class="section-title">✧ &nbsp; Nossas primeiras histórias</div>
-    <p>Estamos preparando as primeiras histórias do Entrelinhas. Elas aparecerão na Biblioteca assim que estiverem prontas.</p>
+
+    <section class="recommendations">
+      <div class="recommendations-heading">
+        <div>
+          <div class="eyebrow">ESCOLHAS DO ENTRELINHAS</div>
+          <h2 class="section-title">Recomendados</h2>
+        </div>
+
+        <div class="carousel-controls">
+          <button class="carousel-arrow" data-carousel="prev" aria-label="Anteriores">‹</button>
+          <button class="carousel-arrow" data-carousel="next" aria-label="Próximos">›</button>
+        </div>
+      </div>
+
+      <div class="recommendation-track" id="recommendation-track">
+        ${stories.map(story => `
+          <article class="recommendation-card">
+            <div class="recommendation-cover">
+              <span>${story.genre}</span>
+              <strong>${story.title}</strong>
+              <small>ENTRELINHAS</small>
+            </div>
+            <div class="recommendation-info">
+              <strong>${story.title}</strong>
+              <span>${story.genre} · ${story.status}</span>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    </section>
   `,
 
   library: `
@@ -39,27 +92,24 @@ const pages = {
     <h1>Biblioteca</h1>
     <p>Pesquise pelo título ou autor e filtre as histórias por gênero.</p>
 
-    <div style="display:grid;gap:12px;margin:24px 0">
+    <div class="library-filters">
       <label>
-        <span style="display:block;margin-bottom:8px">PESQUISAR</span>
-        <input id="story-search" type="search"
-          placeholder="Título ou autor..."
-          style="width:100%;padding:14px;border:1px solid #704056;border-radius:12px;background:#321827;color:#f5e6e7">
+        <span>PESQUISAR</span>
+        <input id="story-search" type="search" placeholder="Título ou autor...">
       </label>
 
       <label>
-        <span style="display:block;margin-bottom:8px">GÊNERO</span>
-        <select id="genre-filter"
-          style="width:100%;padding:14px;border:1px solid #704056;border-radius:12px;background:#321827;color:#f5e6e7">
+        <span>GÊNERO</span>
+        <select id="genre-filter">
           <option value="todos">Todos os gêneros</option>
-          <option value="Fantasia">Fantasia</option>
-          <option value="Romance">Romance</option>
-          <option value="Mistério">Mistério</option>
+          ${getGenres().map(genre =>
+            `<option value="${genre}">${genre}</option>`
+          ).join("")}
         </select>
       </label>
     </div>
 
-    <div id="results-count" style="margin:18px 0 12px"></div>
+    <div id="results-count" class="results-count"></div>
     <div class="cards" id="story-results"></div>
   `,
 
@@ -156,6 +206,27 @@ document.addEventListener("click", function(event) {
 
   if (destination) {
     showPage(destination.dataset.go);
+    return;
+  }
+
+  const carouselButton = event.target.closest("[data-carousel]");
+
+  if (carouselButton) {
+    const track = document.getElementById("recommendation-track");
+    if (!track) return;
+
+    const direction =
+      carouselButton.dataset.carousel === "next" ? 1 : -1;
+
+    const card = track.querySelector(".recommendation-card");
+    const distance = card
+      ? card.getBoundingClientRect().width + 16
+      : 260;
+
+    track.scrollBy({
+      left: direction * distance,
+      behavior: "smooth"
+    });
   }
 });
 
