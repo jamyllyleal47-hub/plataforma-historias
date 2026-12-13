@@ -6,38 +6,28 @@ const stories = [
   {
     title: "O Último Reino",
     genre: "Fantasia",
-    author: "Você",
+    author: "Mya",
     status: "Em desenvolvimento"
   },
   {
     title: "Cartas que Ficaram",
     genre: "Romance",
-    author: "Você",
+    author: "Mya",
     status: "Em desenvolvimento"
   },
   {
     title: "Depois da Névoa",
     genre: "Mistério",
-    author: "Você",
+    author: "Mya",
     status: "Em desenvolvimento"
   }
 ];
 
 const availableGenres = [
-  "Ação",
-  "Aventura",
-  "Comédia",
-  "Cotidiano",
-  "Distopia",
-  "Drama",
-  "Fantasia",
-  "Ficção científica",
-  "Mistério",
-  "Policial",
-  "Romance",
-  "Sobrenatural",
-  "Suspense",
-  "Terror"
+  "Ação", "Aventura", "Comédia", "Cotidiano",
+  "Distopia", "Drama", "Fantasia",
+  "Ficção científica", "Mistério", "Policial",
+  "Romance", "Sobrenatural", "Suspense", "Terror"
 ];
 
 function getGenres() {
@@ -62,10 +52,9 @@ const pages = {
           <div class="eyebrow">ESCOLHAS DO ENTRELINHAS</div>
           <h2 class="section-title">Recomendados</h2>
         </div>
-
         <div class="carousel-controls">
-          <button class="carousel-arrow" data-carousel="prev" aria-label="Anteriores">‹</button>
-          <button class="carousel-arrow" data-carousel="next" aria-label="Próximos">›</button>
+          <button class="carousel-arrow" data-carousel="prev">‹</button>
+          <button class="carousel-arrow" data-carousel="next">›</button>
         </div>
       </div>
 
@@ -97,7 +86,6 @@ const pages = {
         <span>PESQUISAR</span>
         <input id="story-search" type="search" placeholder="Título ou autor...">
       </label>
-
       <label>
         <span>GÊNERO</span>
         <select id="genre-filter">
@@ -153,20 +141,16 @@ function renderStories() {
     ? "1 história encontrada"
     : filtered.length + " histórias encontradas";
 
-  if (filtered.length === 0) {
-    results.innerHTML =
-      "<p>Nenhuma história encontrada. Tente outro título ou gênero.</p>";
-    return;
-  }
-
-  results.innerHTML = filtered.map(story => `
-    <article class="story">
-      <small>${story.genre.toUpperCase()}</small>
-      <strong>${story.title}</strong>
-      <span>Autoria: ${story.author}</span>
-      <span>${story.status}</span>
-    </article>
-  `).join("");
+  results.innerHTML = filtered.length
+    ? filtered.map(story => `
+        <article class="story">
+          <small>${story.genre.toUpperCase()}</small>
+          <strong>${story.title}</strong>
+          <span>Autoria: ${story.author}</span>
+          <span>${story.status}</span>
+        </article>
+      `).join("")
+    : "<p>Nenhuma história encontrada. Tente outro título ou gênero.</p>";
 }
 
 function showPage(name) {
@@ -196,21 +180,18 @@ function showPage(name) {
 
 document.addEventListener("click", function(event) {
   const navigation = event.target.closest("[data-screen]");
-
   if (navigation) {
     showPage(navigation.dataset.screen);
     return;
   }
 
   const destination = event.target.closest("[data-go]");
-
   if (destination) {
     showPage(destination.dataset.go);
     return;
   }
 
   const carouselButton = event.target.closest("[data-carousel]");
-
   if (carouselButton) {
     const track = document.getElementById("recommendation-track");
     if (!track) return;
