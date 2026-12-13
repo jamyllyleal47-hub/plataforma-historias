@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211820">
+  <title>Início — Plataforma</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #211820;
+      --panel: #2c2029;
+      --wine: #936777;
+      --cream: #f3ebe4;
+      --muted: #b9aab1;
+      --line: #493743;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    header {
+      height: 76px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    nav button {
+      color: var(--muted);
+      background: none;
+      border: none;
+      font-size: 13px;
+      transition: color .3s;
+    }
+
+    nav button:hover,
+    nav button.active {
+      color: var(--cream);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 7%;
+    }
+
+    .screen {
+      display: none;
+      min-height: calc(100vh - 76px);
+      padding: 85px 0;
+    }
+
+    .screen.active {
+      display: block;
+      animation: enter .65s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      color: #c69eac;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.08;
+      max-width: 700px;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 6vw, 49px);
+      margin-bottom: 15px;
+    }
+
+    .intro {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 490px;
+      font-size: 15px;
+    }
+
+    .hero {
+      padding: 75px 0 90px;
+    }
+
+    .hero h1 {
+      animation: enter .9s .1s both;
+    }
+
+    .hero .intro {
+      animation: enter .9s .25s both;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+      animation: enter .9s .4s both;
+    }
+
+    .primary, .secondary {
+      padding: 15px 23px;
+      border-radius: 3px;
+      transition: .3s;
+    }
+
+    .primary {
+      background: var(--wine);
+      color: white;
+      border: 1px solid var(--wine);
+    }
+
+    .primary:hover {
+      background: #a77b8b;
+      transform: translateY(-2px);
+    }
+
+    .secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .secondary:hover {
+      border-color: var(--wine);
+    }
+
+    .section-note {
+      border-top: 1px solid var(--line);
+      padding-top: 25px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .search {
+      width: 100%;
+      max-width: 560px;
+      margin: 35px 0 30px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      outline: none;
+      background: var(--panel);
+      color: var(--cream);
+    }
+
+    .search:focus {
+      border-color: var(--wine);
+    }
+
+    .empty {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 35px 25px;
+      border-radius: 4px;
+      max-width: 650px;
+    }
+
+    .empty h3 {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .empty p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .library-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .story-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 22px;
+      border-radius: 4px;
+    }
+
+    .story-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .story-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 7%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 560px) {
+      header {
+        padding: 0 5%;
+        height: 70px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav button {
+        font-size: 11px;
+      }
+
+      main {
+        padding: 0 6%;
+      }
+
+      .screen {
+        padding: 65px 0;
+      }
+
+      .hero {
+        padding: 45px 0 70px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">✦ PLATAFORMA</div>
+
+    <nav>
+      <button class="active" data-screen="home">Início</button>
+      <button data-screen="library">Biblioteca</button>
+      <button data-screen="reading">Minhas leituras</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PÁGINA INICIAL -->
+
+    <section class="screen active" id="home">
+      <div class="hero">
+        <div class="eyebrow">UM ESPAÇO DE HISTÓRIAS</div>
+
+        <h1>Histórias que você pode viver.</h1>
+
+        <p class="intro">
+          Explore diferentes histórias, conheça personagens
+          e descubra caminhos através das suas escolhas.
+        </p>
+
+        <div class="actions">
+          <button class="primary" onclick="showScreen('library')">
+            Explorar biblioteca
+          </button>
+
+          <button class="secondary" onclick="showScreen('reading')">
+            Minhas leituras
+          </button>
+        </div>
+      </div>
+
+      <div class="section-note">
+        Uma plataforma dedicada a histórias interativas.
+        Novas histórias e capítulos poderão ser adicionados
+        conforme o catálogo crescer.
+      </div>
+    </section>
+
+    <!-- BIBLIOTECA -->
+
+    <section class="screen" id="library">
+      <div class="eyebrow">EXPLORE</div>
+
+      <h2>Biblioteca</h2>
+
+      <p class="intro">
+        Encontre histórias, pesquise títulos e descubra
+        novas leituras.
+      </p>
+
+      <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="Pesquisar histórias..."
+        aria-label="Pesquisar histórias"
+        oninput="filterStories()"
+      >
+
+      <div class="library-list" id="storyList"></div>
+
+      <div class="empty" id="libraryEmpty">
+        <h3>Nenhuma história publicada ainda.</h3>
+        <p>
+          Este espaço receberá as histórias da plataforma.
+          Os títulos, capas, sinopses e capítulos serão
+          organizados aqui.
+        </p>
+      </div>
+    </section>
+
+    <!-- MINHAS LEITURAS -->
+
+    <section class="screen" id="reading">
+      <div class="eyebrow">SUA BIBLIOTECA PESSOAL</div>
+
+      <h2>Minhas leituras</h2>
+
+      <p class="intro">
+        Aqui você poderá encontrar as histórias que começou,
+        os capítulos em andamento e suas leituras concluídas.
+      </p>
+
+      <div style="margin-top:35px" class="empty" id="readingEmpty">
+        <h3>Suas leituras aparecerão aqui.</h3>
+        <p>
+          Quando você começar a ler uma história,
+          seu progresso poderá ser registrado para facilitar
+          sua próxima visita.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    HISTÓRIAS INTERATIVAS · UM PROJETO EM DESENVOLVIMENTO
+  </footer>
+
+  <script>
+    const screens = document.querySelectorAll(".screen");
+    const navButtons = document.querySelectorAll("nav button");
+
+    function showScreen(name) {
+      screens.forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById(name).classList.add("active");
+
+      navButtons.forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.screen === name
+        );
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        showScreen(button.dataset.screen);
+      });
+    });
+
+    // Futuramente, as histórias publicadas
+    // serão cadastradas nesta lista.
+
+    const stories = [];
+
+    function filterStories() {
+      const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+      const filtered = stories.filter(story =>
+        story.title.toLowerCase().includes(search)
+      );
+
+      const list = document.getElementById("storyList");
+      const empty = document.getElementById("libraryEmpty");
+
+      list.innerHTML = "";
+
+      filtered.forEach(story => {
+        const card = document.createElement("article");
+        card.className = "story-card";
+
+        const title = document.createElement("h3");
+        title.textContent = story.title;
+
+        const description = document.createElement("p");
+        description.textContent = story.synopsis;
+
+        card.append(title, description);
+        list.appendChild(card);
+      });
+
+      empty.style.display = filtered.length ? "none" : "block";
+
+      if (stories.length && !filtered.length) {
+        empty.querySelector("h3").textContent =
+          "Nenhuma história encontrada.";
+
+        empty.querySelector("p").textContent =
+          "Tente pesquisar por outro título.";
+      } else {
+        empty.querySelector("h3").textContent =
+          "Nenhuma história publicada ainda.";
+
+        empty.querySelector("p").textContent =
+          "Este espaço receberá as histórias da plataforma. " +
+          "Os títulos, capas, sinopses e capítulos serão organizados aqui.";
+      }
+    }
+
+    filterStories();
+  </script>
+
+</body>
+</html>
