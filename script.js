@@ -1,4 +1,3 @@
-
 const screen = document.getElementById("screen");
 
 let chapter = 1;
@@ -8,31 +7,37 @@ const pages = {
   home: `
     <div style="padding:24px 0 0">
       <div class="eyebrow">UM UNIVERSO PARA EXPLORAR</div>
+
       <h1>
         Entrelinhas.<br>
         <em>Leia. Escolha. Descubra.</em>
       </h1>
+
       <p>
         Entre em novas histórias e descubra para onde
         suas escolhas podem levar.
       </p>
+
       <button class="cta" data-go="library">
         Explorar biblioteca →
       </button>
     </div>
 
     <div class="section-title">✧ &nbsp; Para descobrir</div>
+
     <div class="cards">
       <div class="story">
         <small>FANTASIA</small>
         <strong>O último reino</strong>
         <button data-go="reading">Conhecer história →</button>
       </div>
+
       <div class="story">
         <small>ROMANCE</small>
         <strong>Cartas que ficaram</strong>
         <button data-go="reading">Conhecer história →</button>
       </div>
+
       <div class="story">
         <small>MISTÉRIO</small>
         <strong>Depois da névoa</strong>
@@ -43,8 +48,12 @@ const pages = {
 
   library: `
     <div class="eyebrow">ENCONTRE SUA PRÓXIMA LEITURA</div>
+
     <h1>Biblioteca</h1>
-    <p>Histórias para explorar no seu próprio ritmo.</p>
+
+    <p>
+      Histórias para explorar no seu próprio ritmo.
+    </p>
 
     <div class="cards" style="margin-top:30px">
       <div class="story">
@@ -52,11 +61,13 @@ const pages = {
         <strong>O último reino</strong>
         <button data-go="reading">Abrir história →</button>
       </div>
+
       <div class="story">
         <small>ROMANCE</small>
         <strong>Cartas que ficaram</strong>
         <button data-go="reading">Abrir história →</button>
       </div>
+
       <div class="story">
         <small>MISTÉRIO</small>
         <strong>Depois da névoa</strong>
@@ -81,6 +92,7 @@ const pages = {
           do antigo portão. Havia algo diferente naquela noite.
           Uma luz fraca aparecia por trás das janelas.
         </p>
+
         <p>
           Você poderia seguir em frente ou parar para descobrir
           de onde vinha aquela luz. Pela primeira vez,
@@ -97,7 +109,9 @@ const pages = {
 
   readings: `
     <div class="eyebrow">SEU ESPAÇO DE LEITURA</div>
+
     <h1>Minhas leituras</h1>
+
     <p>Continue de onde parou.</p>
 
     <div class="story" style="margin-top:25px">
@@ -113,9 +127,11 @@ function showPage(name) {
   currentScreen = name;
 
   screen.classList.remove("page");
+
   void screen.offsetWidth;
 
   screen.innerHTML = pages[name] || pages.home;
+
   screen.classList.add("page");
 
   document.querySelectorAll(".nav").forEach(button => {
