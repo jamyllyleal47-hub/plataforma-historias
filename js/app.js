@@ -2,6 +2,7 @@
 import { stories } from "./stories.js";
 import { getGenres, searchStories } from "./library.js";
 import { renderStoryDetails } from "./reader.js";
+import { openMainStory } from "./main-story.js";
 
 const screen = document.getElementById("screen");
 
@@ -15,6 +16,13 @@ export function showPage(name) {
       <h1>Entrelinhas.<br><em>Leia. Escolha. Descubra.</em></h1>
       <p>Um espaço para descobrir histórias, acompanhar leituras e explorar diferentes caminhos.</p>
       <button class="cta" data-go="library">Explorar biblioteca →</button>
+
+      <section style="margin-top:38px;border:1px solid #80516a;border-radius:16px;padding:22px;background:linear-gradient(135deg,#51243b,#24101d)">
+        <div class="eyebrow">DESTAQUE · HISTÓRIA INTERATIVA</div>
+        <h2 style="font:clamp(27px,5vw,40px) Georgia,serif;font-weight:400;margin:10px 0;color:#fff0f4">L'HEURE ZÉRO</h2>
+        <p>Um convite. Uma instituição. Um horário que parece não avançar. Em Valmont, nem tudo é o que parece.</p>
+        <button class="cta" data-main-story>Entrar em Valmont →</button>
+      </section>
 
       <section class="recommendations">
         <div class="recommendations-heading">
@@ -136,6 +144,15 @@ function openStory(id) {
 }
 
 document.addEventListener("click", event => {
+  const mainStoryButton = event.target.closest("[data-main-story]");
+  if (mainStoryButton) {
+    openMainStory(screen);
+    document.querySelectorAll(".nav").forEach(button =>
+      button.classList.remove("active")
+    );
+    return;
+  }
+
   const storyButton = event.target.closest("[data-story]");
   if (storyButton) {
     openStory(storyButton.dataset.story);
@@ -167,5 +184,7 @@ document.addEventListener("click", event => {
     });
   }
 });
+
+window.addEventListener("entrelinhas-home", () => showPage("home"));
 
 showPage("home");
